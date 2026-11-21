@@ -41,8 +41,8 @@ class LandingAndAuthTest extends TestCase
                     'estimate_days',
                     'total_cost',
                     'formatted_cost',
-                ]
-            ]
+                ],
+            ],
         ]);
     }
 

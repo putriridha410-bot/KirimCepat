@@ -16,7 +16,7 @@ class HomeController extends Controller
     {
         $cities = config('kirimcepat.cities', [
             'Surabaya', 'Malang', 'Sidoarjo', 'Gresik', 'Mojokerto',
-            'Kediri', 'Jember', 'Batu', 'Pasuruan', 'Probolinggo'
+            'Kediri', 'Jember', 'Batu', 'Pasuruan', 'Probolinggo',
         ]);
 
         $services = config('kirimcepat.services', []);
@@ -58,7 +58,7 @@ class HomeController extends Controller
                 'badge' => $service['badge'] ?? null,
                 'estimate_days' => $service['estimate'] ?? $service['estimated_days'] ?? '1–2 hari',
                 'total_cost' => $estimate['total_cost'],
-                'formatted_cost' => 'Rp' . number_format($estimate['total_cost'], 0, ',', '.'),
+                'formatted_cost' => 'Rp'.number_format($estimate['total_cost'], 0, ',', '.'),
             ];
         }
 

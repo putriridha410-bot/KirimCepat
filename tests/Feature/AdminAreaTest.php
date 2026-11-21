@@ -14,7 +14,9 @@ class AdminAreaTest extends TestCase
     use RefreshDatabase;
 
     protected User $admin;
+
     protected User $customer;
+
     protected Courier $courier;
 
     protected function setUp(): void

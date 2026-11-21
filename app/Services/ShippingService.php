@@ -49,7 +49,7 @@ class ShippingService
             'total_cost' => $totalCost,
             'formula_text' => "{$length} × {$width} × {$height} / 6000 = {$volumetricWeight} kg volumetrik",
             'chargeable_text' => "Pembulatan ke atas dari berat terbesar: {$chargeableWeight} kg",
-            'calculation_text' => "{$chargeableWeight} kg × Rp" . number_format($ratePerKg, 0, ',', '.') . " = Rp" . number_format($totalCost, 0, ',', '.'),
+            'calculation_text' => "{$chargeableWeight} kg × Rp".number_format($ratePerKg, 0, ',', '.').' = Rp'.number_format($totalCost, 0, ',', '.'),
         ];
     }
 
@@ -64,14 +64,14 @@ class ShippingService
 
         $rates = config("kirimcepat.zone_rates.{$zoneKey}")
             ?? config("kirimcepat.zone_rates.{$reverseZoneKey}")
-            ?? config("kirimcepat.zone_rates.default");
+            ?? config('kirimcepat.zone_rates.default');
 
         if (isset($rates[$normalizedService])) {
             return (float) $rates[$normalizedService];
         }
 
         $serviceConfig = config("kirimcepat.services.{$normalizedService}");
+
         return (float) ($serviceConfig['base_rate_per_kg'] ?? 8000);
     }
 }
-

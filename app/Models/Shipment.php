@@ -14,9 +14,13 @@ class Shipment extends Model
     use HasFactory;
 
     public const STATUS_DIBUAT = 'DIBUAT';
+
     public const STATUS_DIJEMPUT = 'DIJEMPUT';
+
     public const STATUS_TRANSIT = 'TRANSIT';
+
     public const STATUS_DIANTAR = 'DIANTAR';
+
     public const STATUS_DITERIMA = 'DITERIMA';
 
     public const STATUS_SEQUENCE = [
@@ -96,6 +100,7 @@ class Shipment extends Model
     public static function calculateChargeable(float $actualWeight, float $volumetricWeight): float
     {
         $max = max($actualWeight, $volumetricWeight);
+
         return (float) ceil($max);
     }
 
@@ -118,7 +123,7 @@ class Shipment extends Model
                 $sequence = (int) $matches[1] + 1;
             }
 
-            return $prefix . str_pad((string) $sequence, 6, '0', STR_PAD_LEFT);
+            return $prefix.str_pad((string) $sequence, 6, '0', STR_PAD_LEFT);
         });
     }
 
@@ -144,6 +149,7 @@ class Shipment extends Model
                 return $status;
             }
         }
+
         return null;
     }
 }

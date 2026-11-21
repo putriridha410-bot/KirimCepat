@@ -27,4 +27,3 @@ class Courier extends Model
         return $this->hasMany(Shipment::class)->whereNotIn('status', ['DITERIMA']);
     }
 }
-

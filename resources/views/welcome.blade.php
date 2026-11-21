@@ -1,524 +1,610 @@
 <x-guest-layout title="KirimCepat - Ekspedisi Andalan Jawa Timur">
-    {{-- Header / Navbar --}}
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100">
+    {{-- Sticky Top Navigation Bar --}}
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#E5E7EB]">
         <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-            {{-- Logo --}}
+            {{-- Logo Resmi KirimCepat (Ikon KC + Wordmark KirimCepat Oranye Sesuai Gambar) --}}
             <x-logo href="{{ route('home') }}" size="md" />
 
             {{-- Navigasi Menu Tengah --}}
-            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
-                <a href="#beranda" class="text-[#F26722] hover:text-[#DC530F] transition">Beranda</a>
-                <a href="#layanan" class="hover:text-slate-900 transition">Layanan</a>
-                <a href="#cara-kerja" class="hover:text-slate-900 transition">Cara Kerja</a>
-                <a href="#bisnis" class="hover:text-slate-900 transition">Untuk Bisnis</a>
-                <a href="#bantuan" class="hover:text-slate-900 transition">Bantuan</a>
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-[#4B5563]">
+                <a href="#beranda" class="text-[#111827] font-semibold hover:text-[#F26722] transition-colors">Beranda</a>
+                <a href="#layanan" class="hover:text-[#111827] transition-colors">Layanan</a>
+                <a href="#cara-kerja" class="hover:text-[#111827] transition-colors">Cara Kerja</a>
+                <a href="#bisnis" class="hover:text-[#111827] transition-colors">Untuk Bisnis</a>
+                <a href="#bantuan" class="hover:text-[#111827] transition-colors">Bantuan</a>
             </nav>
 
-            {{-- Tombol Masuk & Daftar --}}
-            <div class="flex items-center gap-3">
+            {{-- Tombol Masuk dan CTA Oranye "Buat akun ->" di Kanan Sesuai Gambar --}}
+            <div class="flex items-center gap-4">
                 @auth
                     @if(auth()->user()->isAdmin())
-                        <a href="{{ route('admin.dashboard') }}" class="px-5 py-2.5 rounded-full bg-[#131B1E] hover:bg-slate-800 text-white text-xs font-bold transition">
-                            Dashboard Admin →
+                        <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-[#111827] hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow-xs transition duration-150">
+                            <span>Dashboard Admin</span>
+                            <span class="text-xs">→</span>
                         </a>
                     @else
-                        <a href="{{ route('customer.dashboard') }}" class="px-5 py-2.5 rounded-full bg-[#F26722] hover:bg-[#DC530F] text-white text-xs font-bold transition shadow-xs">
-                            Dashboard Saya →
+                        <a href="{{ route('customer.dashboard') }}" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-[#F26722] hover:bg-[#DC530F] text-white text-xs sm:text-sm font-semibold shadow-xs transition duration-150">
+                            <span>Dashboard Saya</span>
+                            <span class="text-xs">→</span>
                         </a>
                     @endif
                 @else
-                    <a href="{{ route('login') }}" class="px-4 py-2 text-sm font-bold text-slate-700 hover:text-[#F26722] transition">
+                    <a href="{{ route('login') }}" class="text-sm font-semibold text-[#374151] hover:text-[#111827] px-2 py-1.5 transition-colors">
                         Masuk
                     </a>
-                    <a href="{{ route('register') }}" class="px-5 py-2.5 rounded-full bg-[#F26722] hover:bg-[#DC530F] text-white text-xs font-bold transition shadow-xs hover:shadow-md">
-                        Buat akun
+                    <a href="{{ route('register') }}" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-[#F26722] hover:bg-[#DC530F] text-white text-xs sm:text-sm font-semibold shadow-xs transition duration-150">
+                        <span>Buat akun</span>
+                        <span class="text-xs">→</span>
                     </a>
                 @endauth
             </div>
         </div>
     </header>
 
-    {{-- Hero Section --}}
-    <section id="beranda" class="pt-8 pb-16 lg:py-20 bg-gradient-to-b from-[#FDF8F5] to-[#F8FAFC]">
-        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            
-            {{-- Teks Hero Kiri --}}
-            <div class="lg:col-span-7 space-y-6">
-                <span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-[#FFF4ED] text-[#F26722] border border-orange-200 tracking-wide">
-                    Ekspedisi andalan Jawa Timur
-                </span>
+    <main class="flex-1">
+        {{-- (1) Hero Dua Kolom Sesuai Gambar --}}
+        <section id="beranda" class="pt-12 pb-16 lg:pt-16 lg:pb-24 bg-white">
+            <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
 
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#131B1E] tracking-tight leading-[1.15]">
-                    Kirim paket jadi<br>
-                    lebih cepat <span class="text-[#F26722]">& tenang.</span>
-                </h1>
-
-                <p class="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed">
-                    Solusi pengiriman terpercaya ke seluruh Jawa Timur. Jemput di depan pintu, lacak secara real-time, sampai tujuan tepat waktu.
-                </p>
-
-                <div class="flex flex-wrap items-center gap-4 pt-2">
-                    <a href="{{ auth()->check() ? route('customer.shipments.create') : route('login') }}" 
-                        class="px-7 py-3.5 rounded-2xl bg-[#F26722] hover:bg-[#DC530F] text-white font-bold text-sm shadow-md hover:shadow-lg transition inline-flex items-center gap-2">
-                        <span>Kirim Sekarang</span>
-                        <span>→</span>
-                    </a>
-                    <a href="{{ route('tracking.index') }}" 
-                        class="px-7 py-3.5 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 font-bold text-sm shadow-xs transition inline-flex items-center gap-2">
-                        <span>Lacak Paket</span>
-                        <span>↗</span>
-                    </a>
-                </div>
-            </div>
-
-            {{-- Widget Box Kanan: Cek Ongkir & Lacak Resi (Sesuai Desain Halaman 4 PDF) --}}
-            <div class="lg:col-span-5">
-                <div class="bg-white rounded-3xl p-6 lg:p-7 shadow-xl border border-slate-200/80">
-                    {{-- Toggle Tab Widget --}}
-                    <div class="grid grid-cols-2 p-1 bg-slate-100 rounded-2xl mb-6">
-                        <button type="button" id="tab-cek-ongkir" onclick="switchWidgetTab('ongkir')" 
-                            class="py-2 text-center text-xs font-bold rounded-xl transition bg-white text-[#131B1E] shadow-xs">
-                            Cek Ongkir
-                        </button>
-                        <button type="button" id="tab-lacak-resi" onclick="switchWidgetTab('lacak')" 
-                            class="py-2 text-center text-xs font-semibold rounded-xl transition text-slate-500 hover:text-slate-800">
-                            Lacak Resi
-                        </button>
+                {{-- Kolom Kiri Hero --}}
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-medium text-[#4B5563] bg-[#F8F9FA] border border-[#E5E7EB] mb-6">
+                        Ekspedisi andalan Jawa Timur
                     </div>
 
-                    {{-- Konten Tab 1: Cek Ongkir --}}
-                    <div id="content-cek-ongkir" class="space-y-4">
-                        <div class="text-base font-bold text-[#131B1E]">
-                            Pengirimanmu mulai di sini.
+                    <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-[#111827] tracking-tight leading-[1.14] mb-6">
+                        Kirim paket jadi<br>
+                        lebih cepat &amp; <span class="text-[#F26722]">tenang.</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-[#6B7280] leading-relaxed max-w-xl mb-8 font-normal">
+                        Solusi pengiriman terpercaya ke seluruh Jawa Timur. Jemput di depan pintu, lacak secara real-time, sampai tujuan tepat waktu.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3.5">
+                        <a href="{{ auth()->check() ? route('customer.shipments.create') : route('login') }}"
+                            class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#F26722] hover:bg-[#DC530F] text-white font-semibold text-sm shadow-xs transition duration-150">
+                            <span>Kirim Sekarang</span>
+                            <span class="text-sm">→</span>
+                        </a>
+                        <button type="button" onclick="focusTrackResi()"
+                            class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white hover:bg-[#F8F9FA] border border-[#E5E7EB] text-[#374151] font-semibold text-sm shadow-xs transition duration-150 cursor-pointer">
+                            <span>Lacak Paket</span>
+                            <span class="text-sm text-[#6B7280]">↗</span>
+                        </button>
+                    </div>
+                </div>
+
+                {{-- Kolom Kanan: Kartu Form Dua Tab (Cek Ongkir & Lacak Resi) --}}
+                <div class="lg:col-span-5">
+                    <div id="hero-widget-card" class="bg-white rounded-2xl border border-[#E5E7EB] p-6 sm:p-7 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
+
+                        {{-- Segmented Tabs Sesuai Gambar --}}
+                        <div class="grid grid-cols-2 p-1 bg-[#F3F4F6] rounded-xl mb-6">
+                            <button type="button" id="tab-cek-ongkir" onclick="switchWidgetTab('ongkir')"
+                                class="py-2 text-center text-xs font-semibold rounded-lg transition-all duration-150 bg-white text-[#111827] shadow-xs cursor-pointer">
+                                Cek Ongkir
+                            </button>
+                            <button type="button" id="tab-lacak-resi" onclick="switchWidgetTab('lacak')"
+                                class="py-2 text-center text-xs font-medium rounded-lg transition-all duration-150 text-[#6B7280] hover:text-[#111827] cursor-pointer">
+                                Lacak Resi
+                            </button>
                         </div>
 
-                        <form id="form-cek-ongkir" onsubmit="handleCekOngkir(event)" class="space-y-3.5">
-                            <div>
-                                <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Kota asal</label>
-                                <select id="origin_city" name="origin" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium focus:ring-2 focus:ring-[#F26722] focus:outline-none">
-                                    @foreach($cities as $c)
-                                        <option value="{{ $c }}" {{ $c === 'Surabaya' ? 'selected' : '' }}>{{ $c }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
+                        {{-- Tab 1: Cek Ongkir (Aktif) --}}
+                        <div id="content-cek-ongkir" class="space-y-4">
+                            <h3 class="text-base font-bold text-[#111827]">
+                                Pengirimanmu mulai di sini.
+                            </h3>
 
-                            <div>
-                                <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Kota tujuan</label>
-                                <select id="destination_city" name="destination" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium focus:ring-2 focus:ring-[#F26722] focus:outline-none">
-                                    @foreach($cities as $c)
-                                        <option value="{{ $c }}" {{ $c === 'Malang' ? 'selected' : '' }}>{{ $c }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
+                            <form id="form-cek-ongkir" onsubmit="handleCekOngkir(event)" class="space-y-4">
+                                <div>
+                                    <label for="origin_city" class="block text-xs font-medium text-[#4B5563] mb-1.5">Kota asal</label>
+                                    <div class="relative">
+                                        <select id="origin_city" name="origin" class="w-full appearance-none px-3.5 py-2.5 pr-10 rounded-lg border border-[#E5E7EB] text-sm text-[#111827] bg-white focus:border-[#F26722] focus:ring-1 focus:ring-[#F26722] outline-none transition cursor-pointer">
+                                            @foreach($cities as $c)
+                                                <option value="{{ $c }}" {{ $c === 'Surabaya' ? 'selected' : '' }}>{{ $c }}</option>
+                                            @endforeach
+                                        </select>
+                                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-[#9CA3AF]">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                        </div>
+                                    </div>
+                                </div>
 
-                            <div>
-                                <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Berat paket (kg)</label>
-                                <div class="relative">
-                                    <input type="number" id="weight" name="weight" value="1" min="0.1" step="0.1" required
-                                        class="w-full px-3.5 py-2.5 pr-12 rounded-xl border border-slate-200 text-sm font-medium focus:ring-2 focus:ring-[#F26722] focus:outline-none">
-                                    <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">kg</span>
+                                <div>
+                                    <label for="destination_city" class="block text-xs font-medium text-[#4B5563] mb-1.5">Kota tujuan</label>
+                                    <div class="relative">
+                                        <select id="destination_city" name="destination" class="w-full appearance-none px-3.5 py-2.5 pr-10 rounded-lg border border-[#E5E7EB] text-sm text-[#111827] bg-white focus:border-[#F26722] focus:ring-1 focus:ring-[#F26722] outline-none transition cursor-pointer">
+                                            @foreach($cities as $c)
+                                                <option value="{{ $c }}" {{ $c === 'Malang' ? 'selected' : '' }}>{{ $c }}</option>
+                                            @endforeach
+                                        </select>
+                                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-[#9CA3AF]">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="weight" class="block text-xs font-medium text-[#4B5563] mb-1.5">Berat paket</label>
+                                    <div class="grid grid-cols-12 gap-3 items-center">
+                                        <div class="col-span-5 relative">
+                                            <input type="number" id="weight" name="weight" value="1" min="0.1" step="0.1" required
+                                                class="w-full px-3.5 py-2.5 pr-9 rounded-lg border border-[#E5E7EB] text-sm text-[#111827] bg-white focus:border-[#F26722] focus:ring-1 focus:ring-[#F26722] outline-none transition">
+                                            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-[#9CA3AF]">kg</span>
+                                        </div>
+                                        <div class="col-span-7">
+                                            <button type="submit" id="btn-submit-ongkir"
+                                                class="w-full py-2.5 px-4 rounded-lg bg-[#F26722] hover:bg-[#DC530F] text-white font-semibold text-sm shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
+                                                <span>Cek Tarif</span>
+                                                <span class="text-xs">→</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+
+                            {{-- Hasil Kalkulasi Tarif Cepat --}}
+                            <div id="hasil-ongkir" class="hidden mt-4 pt-4 border-t border-[#E5E7EB] space-y-2.5">
+                                <div class="text-[11px] font-bold text-[#6B7280] uppercase tracking-wider">Hasil Estimasi Tarif</div>
+                                <div id="rates-list" class="space-y-2">
+                                    {{-- Hasil terisi via AJAX --}}
                                 </div>
                             </div>
 
-                            <button type="submit" id="btn-submit-ongkir" class="w-full py-3 px-4 rounded-xl bg-[#F26722] hover:bg-[#DC530F] text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
-                                <span>Cek Tarif</span>
-                                <span>→</span>
-                            </button>
-                        </form>
-
-                        {{-- Hasil Kalkulasi Cepat --}}
-                        <div id="hasil-ongkir" class="hidden mt-4 pt-4 border-t border-slate-100 space-y-2">
-                            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Hasil Estimasi Tarif</div>
-                            <div id="rates-list" class="space-y-2">
-                                {{-- Diisi via JavaScript AJAX --}}
-                            </div>
+                            <p class="text-[11px] text-[#9CA3AF] text-center pt-2">
+                                Layanan pengiriman ke seluruh Jawa Timur.
+                            </p>
                         </div>
 
-                        <div class="text-[11px] text-slate-400 text-center pt-2">
-                            Layanan pengiriman ke seluruh Jawa Timur.
+                        {{-- Tab 2: Lacak Resi --}}
+                        <div id="content-lacak-resi" class="hidden space-y-4">
+                            <h3 class="text-base font-bold text-[#111827]">
+                                Lacak posisi paketmu.
+                            </h3>
+                            <p class="text-xs text-[#6B7280] leading-relaxed">
+                                Masukkan nomor resi KirimCepat untuk memantau status secara langsung.
+                            </p>
+
+                            <form action="{{ route('tracking.index') }}" method="GET" class="space-y-4">
+                                <div>
+                                    <label for="resi_input" class="block text-xs font-medium text-[#4B5563] mb-1.5">Nomor resi</label>
+                                    <input type="text" id="resi_input" name="resi" placeholder="Contoh: KC20261117000128" required
+                                        class="w-full px-3.5 py-2.5 rounded-lg border border-[#E5E7EB] text-sm text-[#111827] bg-white font-mono placeholder:font-sans placeholder:text-[#9CA3AF] focus:border-[#F26722] focus:ring-1 focus:ring-[#F26722] outline-none transition">
+                                </div>
+
+                                <button type="submit"
+                                    class="w-full py-2.5 px-4 rounded-lg bg-[#F26722] hover:bg-[#DC530F] text-white font-semibold text-sm shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
+                                    <span>Lacak Sekarang</span>
+                                    <span class="text-xs">→</span>
+                                </button>
+                            </form>
+
+                            <p class="text-[11px] text-[#9CA3AF] text-center pt-2">
+                                Data pelacakan diperbarui otomatis setiap kurir bergerak.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        {{-- (2) Baris Metrik 3 Kolom Berpemisah Tipis --}}
+        <section class="border-y border-[#E5E7EB] bg-white py-8 lg:py-10">
+            <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#E5E7EB]">
+                <div class="flex items-center justify-center sm:justify-start gap-4 py-3 sm:py-0 sm:pr-8">
+                    <span class="text-3xl sm:text-4xl font-extrabold text-[#111827] tracking-tight">20K+</span>
+                    <span class="text-xs text-[#6B7280] font-medium leading-tight">Paket terkirim</span>
+                </div>
+                <div class="flex items-center justify-center sm:justify-start gap-4 py-4 sm:py-0 sm:px-8">
+                    <span class="text-3xl sm:text-4xl font-extrabold text-[#111827] tracking-tight">98%</span>
+                    <span class="text-xs text-[#6B7280] font-medium leading-tight">Tepat waktu</span>
+                </div>
+                <div class="flex items-center justify-center sm:justify-start gap-4 py-3 sm:py-0 sm:pl-8">
+                    <span class="text-3xl sm:text-4xl font-extrabold text-[#111827] tracking-tight">35+</span>
+                    <span class="text-xs text-[#6B7280] font-medium leading-tight">Kota terjangkau</span>
+                </div>
+            </div>
+        </section>
+
+        {{-- (3) Grid Layanan 3 Kolom (Same Day, Next Day, Kargo) --}}
+        <section id="layanan" class="py-20 lg:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-6">
+
+                {{-- Header Layanan --}}
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                    <div>
+                        <span class="text-[11px] font-bold text-[#F26722] uppercase tracking-wider block mb-1">LAYANAN KAMI</span>
+                        <h2 class="text-3xl lg:text-4xl font-extrabold text-[#111827] tracking-tight leading-tight">
+                            Pengiriman mudah,<br>untuk setiap kebutuhan.
+                        </h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-[#6B7280] max-w-sm leading-relaxed">
+                        Dari paket pribadi sampai kebutuhan bisnis, kami memastikan setiap kiriman tiba dengan aman dan tepat waktu.
+                    </p>
+                </div>
+
+                {{-- Garis Pemisah Tipis --}}
+                <div class="border-t border-[#E5E7EB] mb-10"></div>
+
+                {{-- 3 Kolom Layanan Sesuai Gambar --}}
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                    {{-- Same Day --}}
+                    <div class="flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2.5 mb-2">
+                                <h3 class="text-xl font-bold text-[#111827]">Same Day</h3>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#FFF7ED] text-[#F26722] border border-[#FFEDD5]">
+                                    PALING POPULER
+                                </span>
+                            </div>
+                            <p class="text-xs text-[#6B7280] leading-relaxed mb-4 min-h-9">
+                                Paket tiba di hari yang sama untuk pengiriman dalam kota.
+                            </p>
+                            <div class="text-xs text-[#9CA3AF] mb-6">
+                                6–8 jam
+                            </div>
+                        </div>
+                        <div>
+                            <div class="text-[11px] text-[#9CA3AF] mb-0.5">Mulai dari</div>
+                            <div class="text-2xl font-extrabold text-[#111827] mb-2 tracking-tight">Rp12.000</div>
+                            <a href="{{ auth()->check() ? route('customer.shipments.create') : route('login') }}"
+                                class="inline-flex items-center gap-1 text-xs font-semibold text-[#F26722] hover:text-[#DC530F] transition-colors">
+                                <span>Pilih layanan</span>
+                                <span>↗</span>
+                            </a>
                         </div>
                     </div>
 
-                    {{-- Konten Tab 2: Lacak Resi --}}
-                    <div id="content-lacak-resi" class="hidden space-y-4">
-                        <div class="text-base font-bold text-[#131B1E]">
-                            Lacak kirimanmu seketika.
-                        </div>
-                        <p class="text-xs text-slate-500">
-                            Masukkan nomor resi KirimCepat (contoh: KC20261117000128) untuk memantau status terkini.
-                        </p>
-
-                        <form action="{{ route('tracking.index') }}" method="GET" class="space-y-3.5">
-                            <div>
-                                <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Nomor Resi</label>
-                                <input type="text" name="resi" placeholder="KC20261117000128" required
-                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-mono focus:ring-2 focus:ring-[#F26722] focus:outline-none">
+                    {{-- Next Day --}}
+                    <div class="flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2.5 mb-2">
+                                <h3 class="text-xl font-bold text-[#111827]">Next Day</h3>
                             </div>
+                            <p class="text-xs text-[#6B7280] leading-relaxed mb-4 min-h-9">
+                                Solusi ekonomis dengan estimasi tiba keesokan harinya.
+                            </p>
+                            <div class="text-xs text-[#9CA3AF] mb-6">
+                                1–2 hari
+                            </div>
+                        </div>
+                        <div>
+                            <div class="text-[11px] text-[#9CA3AF] mb-0.5">Mulai dari</div>
+                            <div class="text-2xl font-extrabold text-[#111827] mb-2 tracking-tight">Rp8.000</div>
+                            <a href="{{ auth()->check() ? route('customer.shipments.create') : route('login') }}"
+                                class="inline-flex items-center gap-1 text-xs font-semibold text-[#F26722] hover:text-[#DC530F] transition-colors">
+                                <span>Pilih layanan</span>
+                                <span>↗</span>
+                            </a>
+                        </div>
+                    </div>
 
-                            <button type="submit" class="w-full py-3 px-4 rounded-xl bg-[#F26722] hover:bg-[#DC530F] text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
-                                <span>Lacak Paket</span>
-                                <span>→</span>
-                            </button>
-                        </form>
+                    {{-- Kargo --}}
+                    <div class="flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2.5 mb-2">
+                                <h3 class="text-xl font-bold text-[#111827]">Kargo</h3>
+                            </div>
+                            <p class="text-xs text-[#6B7280] leading-relaxed mb-4 min-h-9">
+                                Pengiriman barang besar dan berat dengan harga lebih hemat.
+                            </p>
+                            <div class="text-xs text-[#9CA3AF] mb-6">
+                                2–4 hari
+                            </div>
+                        </div>
+                        <div>
+                            <div class="text-[11px] text-[#9CA3AF] mb-0.5">Mulai dari</div>
+                            <div class="text-2xl font-extrabold text-[#111827] mb-2 tracking-tight">Rp4.500/kg</div>
+                            <a href="{{ auth()->check() ? route('customer.shipments.create') : route('login') }}"
+                                class="inline-flex items-center gap-1 text-xs font-semibold text-[#F26722] hover:text-[#DC530F] transition-colors">
+                                <span>Pilih layanan</span>
+                                <span>↗</span>
+                            </a>
+                        </div>
                     </div>
 
                 </div>
-            </div>
 
-        </div>
-    </section>
+            </div>
+        </section>
 
-    {{-- Stats Bar (20K+, 98%, 35+) --}}
-    <section class="border-y border-slate-200/80 bg-white py-8">
-        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
-            <div class="flex items-center justify-center md:justify-start gap-4">
-                <div class="text-4xl font-extrabold text-[#131B1E]">20K+</div>
-                <div class="text-xs text-slate-500 font-medium">Paket terkirim<br>dengan aman</div>
-            </div>
-            <div class="flex items-center justify-center md:justify-start gap-4 md:border-l border-slate-200 md:pl-8">
-                <div class="text-4xl font-extrabold text-[#131B1E]">98%</div>
-                <div class="text-xs text-slate-500 font-medium">Tepat waktu<br>sesuai jadwal</div>
-            </div>
-            <div class="flex items-center justify-center md:justify-start gap-4 md:border-l border-slate-200 md:pl-8">
-                <div class="text-4xl font-extrabold text-[#131B1E]">35+</div>
-                <div class="text-xs text-slate-500 font-medium">Kota & daerah<br>terjangkau di Jatim</div>
-            </div>
-        </div>
-    </section>
+        {{-- (4) Alur 4 Langkah Bernomor (01–04) --}}
+        <section id="cara-kerja" class="py-20 lg:py-24 bg-[#F8F9FA] border-y border-[#E5E7EB]">
+            <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
 
-    {{-- Section LAYANAN KAMI (Same Day, Next Day, Kargo) --}}
-    <section id="layanan" class="py-20 bg-[#F8FAFC]">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-                <div>
-                    <span class="text-xs font-extrabold text-[#F26722] uppercase tracking-wider">LAYANAN KAMI</span>
-                    <h2 class="text-3xl lg:text-4xl font-extrabold text-[#131B1E] tracking-tight mt-1">
-                        Pengiriman mudah,<br>untuk setiap kebutuhan.
+                {{-- Kiri: Judul & CTA --}}
+                <div class="lg:col-span-5 space-y-4">
+                    <span class="text-[11px] font-bold text-[#F26722] uppercase tracking-wider block">CARA KERJA</span>
+                    <h2 class="text-3xl lg:text-4xl font-extrabold text-[#111827] tracking-tight leading-tight">
+                        Kirim paket<br>tanpa ribet.
+                    </h2>
+                    <p class="text-xs sm:text-sm text-[#6B7280] leading-relaxed max-w-sm">
+                        Hanya empat langkah sederhana, selanjutnya biar kami yang urus.
+                    </p>
+                    <div class="pt-2">
+                        <a href="{{ auth()->check() ? route('customer.shipments.create') : route('login') }}"
+                            class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#F26722] hover:text-[#DC530F] transition-colors">
+                            <span>Kirim Sekarang</span>
+                            <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                {{-- Kanan: 4 Langkah Bernomor Sesuai Gambar --}}
+                <div class="lg:col-span-7 divide-y divide-[#E5E7EB]">
+
+                    {{-- 01 --}}
+                    <div class="flex items-start gap-6 py-6 first:pt-0 last:pb-0">
+                        <span class="text-xl font-extrabold text-[#F26722] tracking-tight shrink-0 w-8">01</span>
+                        <div>
+                            <h4 class="text-sm font-bold text-[#111827] mb-1">Isi data pengiriman</h4>
+                            <p class="text-xs text-[#6B7280] leading-relaxed">Masukkan detail pengirim, penerima, dan paket.</p>
+                        </div>
+                    </div>
+
+                    {{-- 02 --}}
+                    <div class="flex items-start gap-6 py-6 last:pb-0">
+                        <span class="text-xl font-extrabold text-[#F26722] tracking-tight shrink-0 w-8">02</span>
+                        <div>
+                            <h4 class="text-sm font-bold text-[#111827] mb-1">Pilih layanan</h4>
+                            <p class="text-xs text-[#6B7280] leading-relaxed">Sesuaikan kecepatan dan biaya dengan kebutuhanmu.</p>
+                        </div>
+                    </div>
+
+                    {{-- 03 --}}
+                    <div class="flex items-start gap-6 py-6 last:pb-0">
+                        <span class="text-xl font-extrabold text-[#F26722] tracking-tight shrink-0 w-8">03</span>
+                        <div>
+                            <h4 class="text-sm font-bold text-[#111827] mb-1">Kurir menjemput</h4>
+                            <p class="text-xs text-[#6B7280] leading-relaxed">Kurir kami datang mengambil paket di lokasimu.</p>
+                        </div>
+                    </div>
+
+                    {{-- 04 --}}
+                    <div class="flex items-start gap-6 py-6 last:pb-0">
+                        <span class="text-xl font-extrabold text-[#F26722] tracking-tight shrink-0 w-8">04</span>
+                        <div>
+                            <h4 class="text-sm font-bold text-[#111827] mb-1">Paket sampai</h4>
+                            <p class="text-xs text-[#6B7280] leading-relaxed">Pantau perjalanan paket hingga tiba dengan aman.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        {{-- (5) Bagian Bisnis dengan Preview Kartu Dashboard Ringkas --}}
+        <section id="bisnis" class="py-20 lg:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+
+                {{-- Kiri: Poin Keunggulan --}}
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="text-[11px] font-bold text-[#F26722] uppercase tracking-wider block">KIRIMCEPAT BUSINESS</span>
+                    <h2 class="text-3xl lg:text-4xl font-extrabold text-[#111827] tracking-tight leading-tight">
+                        Partner logistik yang<br>tumbuh bersama bisnismu.
+                    </h2>
+                    <p class="text-xs sm:text-sm text-[#6B7280] leading-relaxed max-w-lg">
+                        Kelola ratusan pengiriman dalam satu dashboard. Lebih efisien, transparan, dan mudah dipantau.
+                    </p>
+
+                    <div class="space-y-3 pt-1">
+                        <div class="flex items-center gap-3 text-xs sm:text-sm font-medium text-[#374151]">
+                            <svg class="w-4 h-4 text-[#F26722] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Dashboard pengiriman terpusat</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs sm:text-sm font-medium text-[#374151]">
+                            <svg class="w-4 h-4 text-[#F26722] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Rekap &amp; laporan otomatis</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs sm:text-sm font-medium text-[#374151]">
+                            <svg class="w-4 h-4 text-[#F26722] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                            <span>Dukungan prioritas</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-3">
+                        <a href="{{ route('login') }}"
+                            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-[#E5E7EB] bg-white hover:bg-[#F8F9FA] text-[#111827] text-xs sm:text-sm font-semibold shadow-xs transition duration-150">
+                            <span>Pelajari untuk Bisnis</span>
+                            <span class="text-xs">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                {{-- Kanan: Preview Kartu Dashboard Ringkas (Halo, Bisnis Maju) Sesuai Gambar --}}
+                <div class="lg:col-span-6">
+                    <div class="bg-white rounded-2xl border border-[#E5E7EB] p-6 sm:p-7 shadow-[0_4px_24px_rgba(0,0,0,0.03)]">
+
+                        <div class="mb-5">
+                            <span class="text-[10px] text-[#9CA3AF] uppercase tracking-wider block mb-0.5">Ringkasan hari ini</span>
+                            <div class="text-base font-bold text-[#111827]">Halo, Bisnis Maju</div>
+                        </div>
+
+                        {{-- 3 Kotak Metrik Ringkasan Angka --}}
+                        <div class="grid grid-cols-3 gap-3 mb-6">
+                            <div class="p-3.5 rounded-xl bg-[#F8F9FA] border border-[#E5E7EB]/80">
+                                <div class="text-[10px] text-[#9CA3AF] mb-1">Total Kiriman</div>
+                                <div class="text-lg font-bold text-[#111827] tracking-tight">1.248</div>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-[#F8F9FA] border border-[#E5E7EB]/80">
+                                <div class="text-[10px] text-[#9CA3AF] mb-1">Dalam Proses</div>
+                                <div class="text-lg font-bold text-[#111827] tracking-tight">186</div>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-[#F8F9FA] border border-[#E5E7EB]/80">
+                                <div class="text-[10px] text-[#9CA3AF] mb-1">Sukses</div>
+                                <div class="text-lg font-bold text-[#111827] tracking-tight">1.062</div>
+                            </div>
+                        </div>
+
+                        {{-- Daftar Status Resi Terbaru --}}
+                        <div class="text-xs font-semibold text-[#4B5563] mb-2.5">Pengiriman terbaru</div>
+                        <div class="space-y-2 text-xs">
+                            <div class="flex items-center justify-between p-2.5 rounded-lg bg-[#F8F9FA] border border-[#E5E7EB]/60">
+                                <span class="text-[#374151] font-mono font-medium text-[11px]">KC240830113455</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#FFF7ED] text-[#F26722] border border-[#FFEDD5]">
+                                    Diproses
+                                </span>
+                            </div>
+                            <div class="flex items-center justify-between p-2.5 rounded-lg bg-[#F8F9FA] border border-[#E5E7EB]/60">
+                                <span class="text-[#374151] font-mono font-medium text-[11px]">KC240830118900</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#FFF7ED] text-[#F26722] border border-[#FFEDD5]">
+                                    Diproses
+                                </span>
+                            </div>
+                            <div class="flex items-center justify-between p-2.5 rounded-lg bg-[#F8F9FA] border border-[#E5E7EB]/60">
+                                <span class="text-[#374151] font-mono font-medium text-[11px]">KC240810084203</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0]">
+                                    Terkirim
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="text-[11px] text-[#9CA3AF] text-center mt-5">
+                            Ilustrasi dashboard KirimCepat Business
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        {{-- (6) Tiga Kolom Keunggulan Kepercayaan --}}
+        <section id="bantuan" class="py-20 lg:py-24 bg-white border-t border-[#E5E7EB]">
+            <div class="max-w-7xl mx-auto px-6">
+
+                {{-- Header --}}
+                <div class="mb-14">
+                    <span class="text-[11px] font-bold text-[#F26722] uppercase tracking-wider block mb-1">KENAPA KIRIMCEPAT?</span>
+                    <h2 class="text-3xl lg:text-4xl font-extrabold text-[#111827] tracking-tight">
+                        Setiap paket, kami jaga sepenuh hati.
                     </h2>
                 </div>
-                <p class="text-sm text-slate-500 max-w-md">
-                    Dari paket pribadi sampai kebutuhan bisnis, kami memastikan setiap kiriman tiba dengan aman dan tepat waktu.
-                </p>
-            </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {{-- Same Day --}}
-                <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                {{-- 3 Kolom Fitur Berikon Garis Tipis --}}
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+
+                    {{-- Aman & Terlindungi --}}
                     <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <h3 class="text-xl font-extrabold text-[#131B1E]">Same Day</h3>
-                            <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-[#FFF4ED] text-[#F26722]">
-                                PALING POPULER
-                            </span>
+                        <div class="w-8 h-8 flex items-center justify-center text-[#F26722] mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"></path>
+                            </svg>
                         </div>
-                        <p class="text-xs text-slate-500 leading-relaxed mb-6">
-                            Paket tiba di hari yang sama untuk pengiriman dalam kota.
+                        <h3 class="text-base font-bold text-[#111827] mb-2">Aman &amp; terlindungi</h3>
+                        <p class="text-xs text-[#6B7280] leading-relaxed">
+                            Setiap paket ditangani dengan standar keamanan terbaik.
                         </p>
-                        <div class="inline-flex items-center px-3 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700 mb-6">
-                            ⏱ 6–8 jam
-                        </div>
                     </div>
-                    <div class="pt-6 border-t border-slate-100 flex items-center justify-between">
-                        <div>
-                            <div class="text-[11px] text-slate-400">Mulai dari</div>
-                            <div class="text-lg font-extrabold text-[#131B1E]">Rp12.000</div>
-                        </div>
-                        <a href="{{ auth()->check() ? route('customer.shipments.create') : route('login') }}" class="text-xs font-bold text-[#F26722] hover:underline inline-flex items-center gap-1">
-                            Pilih layanan ↗
-                        </a>
-                    </div>
-                </div>
 
-                {{-- Next Day --}}
-                <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                    {{-- Pelacakan Real-time --}}
                     <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <h3 class="text-xl font-extrabold text-[#131B1E]">Next Day</h3>
+                        <div class="w-8 h-8 flex items-center justify-center text-[#F26722] mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
                         </div>
-                        <p class="text-xs text-slate-500 leading-relaxed mb-6">
-                            Solusi ekonomis dengan estimasi tiba keesokan harinya.
+                        <h3 class="text-base font-bold text-[#111827] mb-2">Pelacakan real-time</h3>
+                        <p class="text-xs text-[#6B7280] leading-relaxed">
+                            Pantau perjalanan paket kapan saja dengan status yang jelas.
                         </p>
-                        <div class="inline-flex items-center px-3 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700 mb-6">
-                            ⏱ 1–2 hari
-                        </div>
                     </div>
-                    <div class="pt-6 border-t border-slate-100 flex items-center justify-between">
-                        <div>
-                            <div class="text-[11px] text-slate-400">Mulai dari</div>
-                            <div class="text-lg font-extrabold text-[#131B1E]">Rp8.000</div>
-                        </div>
-                        <a href="{{ auth()->check() ? route('customer.shipments.create') : route('login') }}" class="text-xs font-bold text-[#F26722] hover:underline inline-flex items-center gap-1">
-                            Pilih layanan ↗
-                        </a>
-                    </div>
-                </div>
 
-                {{-- Kargo --}}
-                <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                    {{-- Bantuan Responsif --}}
                     <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <h3 class="text-xl font-extrabold text-[#131B1E]">Kargo</h3>
+                        <div class="w-8 h-8 flex items-center justify-center text-[#F26722] mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                            </svg>
                         </div>
-                        <p class="text-xs text-slate-500 leading-relaxed mb-6">
-                            Pengiriman barang besar dan berat dengan harga lebih hemat.
+                        <h3 class="text-base font-bold text-[#111827] mb-2">Bantuan responsif</h3>
+                        <p class="text-xs text-[#6B7280] leading-relaxed">
+                            Tim kami siap membantu saat kamu membutuhkannya.
                         </p>
-                        <div class="inline-flex items-center px-3 py-1 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700 mb-6">
-                            ⏱ 2–4 hari
-                        </div>
                     </div>
-                    <div class="pt-6 border-t border-slate-100 flex items-center justify-between">
-                        <div>
-                            <div class="text-[11px] text-slate-400">Mulai dari</div>
-                            <div class="text-lg font-extrabold text-[#131B1E]">Rp4.500<span class="text-xs font-normal text-slate-400">/kg</span></div>
-                        </div>
-                        <a href="{{ auth()->check() ? route('customer.shipments.create') : route('login') }}" class="text-xs font-bold text-[#F26722] hover:underline inline-flex items-center gap-1">
-                            Pilih layanan ↗
-                        </a>
-                    </div>
+
                 </div>
+
             </div>
-        </div>
-    </section>
+        </section>
 
-    {{-- Section CARA KERJA (01, 02, 03, 04) --}}
-    <section id="cara-kerja" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <div class="lg:col-span-5 space-y-4">
-                <span class="text-xs font-extrabold text-[#F26722] uppercase tracking-wider">CARA KERJA</span>
-                <h2 class="text-3xl lg:text-4xl font-extrabold text-[#131B1E] tracking-tight">
-                    Kirim paket<br>tanpa ribet.
-                </h2>
-                <p class="text-sm text-slate-500 leading-relaxed">
-                    Hanya empat langkah sederhana, selanjutnya biar kami yang urus.
-                </p>
-                <div class="pt-4">
-                    <a href="{{ auth()->check() ? route('customer.shipments.create') : route('login') }}" class="text-sm font-bold text-[#F26722] hover:underline inline-flex items-center gap-1.5">
-                        Kirim Sekarang →
-                    </a>
-                </div>
-            </div>
-
-            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-8">
-                <div class="p-6 rounded-2xl bg-slate-50/70 border border-slate-100">
-                    <div class="text-2xl font-black text-[#F26722] mb-3 font-mono">01</div>
-                    <div class="font-bold text-slate-800 text-base mb-1">Isi data pengiriman</div>
-                    <p class="text-xs text-slate-500 leading-relaxed">Masukkan detail pengirim, penerima, dan paket.</p>
-                </div>
-
-                <div class="p-6 rounded-2xl bg-slate-50/70 border border-slate-100">
-                    <div class="text-2xl font-black text-[#F26722] mb-3 font-mono">02</div>
-                    <div class="font-bold text-slate-800 text-base mb-1">Pilih layanan</div>
-                    <p class="text-xs text-slate-500 leading-relaxed">Sesuaikan kecepatan dan biaya dengan kebutuhanmu.</p>
-                </div>
-
-                <div class="p-6 rounded-2xl bg-slate-50/70 border border-slate-100">
-                    <div class="text-2xl font-black text-[#F26722] mb-3 font-mono">03</div>
-                    <div class="font-bold text-slate-800 text-base mb-1">Kurir menjemput</div>
-                    <p class="text-xs text-slate-500 leading-relaxed">Kurir kami datang mengambil paket di lokasimu.</p>
-                </div>
-
-                <div class="p-6 rounded-2xl bg-slate-50/70 border border-slate-100">
-                    <div class="text-2xl font-black text-[#F26722] mb-3 font-mono">04</div>
-                    <div class="font-bold text-slate-800 text-base mb-1">Paket sampai</div>
-                    <p class="text-xs text-slate-500 leading-relaxed">Pantau perjalanan paket hingga tiba dengan aman.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    {{-- Section KIRIMCEPAT BUSINESS --}}
-    <section id="bisnis" class="py-20 bg-[#F8FAFC]">
-        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div class="lg:col-span-6 space-y-6">
-                <span class="text-xs font-extrabold text-[#F26722] uppercase tracking-wider">KIRIMCEPAT BUSINESS</span>
-                <h2 class="text-3xl lg:text-4xl font-extrabold text-[#131B1E] tracking-tight">
-                    Partner logistik yang<br>tumbuh bersama bisnismu.
-                </h2>
-                <p class="text-sm text-slate-600 leading-relaxed">
-                    Kelola ratusan pengiriman dalam satu dashboard. Lebih efisien, transparan, dan mudah dipantau.
-                </p>
-
-                <div class="space-y-3 pt-2">
-                    <div class="flex items-center gap-3 text-sm font-semibold text-slate-700">
-                        <span class="text-[#F26722]">✓</span> Dashboard pengiriman terpusat
-                    </div>
-                    <div class="flex items-center gap-3 text-sm font-semibold text-slate-700">
-                        <span class="text-[#F26722]">✓</span> Rekap & laporan otomatis
-                    </div>
-                    <div class="flex items-center gap-3 text-sm font-semibold text-slate-700">
-                        <span class="text-[#F26722]">✓</span> Dukungan prioritas
-                    </div>
-                </div>
-
-                <div class="pt-2">
-                    <a href="{{ route('register') }}" class="px-6 py-3 rounded-2xl bg-[#131B1E] hover:bg-slate-800 text-white font-bold text-xs shadow-sm transition inline-flex items-center gap-2">
-                        <span>Pelajari untuk Bisnis</span>
-                        <span>→</span>
-                    </a>
-                </div>
-            </div>
-
-            {{-- Ilustrasi Dashboard Kartu Kanan --}}
-            <div class="lg:col-span-6">
-                <div class="bg-white rounded-3xl p-6 lg:p-8 shadow-xl border border-slate-200/80">
-                    <div class="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
-                        <div>
-                            <span class="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Ringkasan hari ini</span>
-                            <div class="text-base font-bold text-slate-800">Halo, Bisnis Maju</div>
-                        </div>
-                        <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                            Aktif
-                        </span>
-                    </div>
-
-                    <div class="grid grid-cols-3 gap-3 mb-6">
-                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                            <div class="text-[11px] text-slate-400">Total Kiriman</div>
-                            <div class="text-lg font-bold text-slate-800">1.248</div>
-                        </div>
-                        <div class="p-3 rounded-xl bg-orange-50/50 border border-orange-100">
-                            <div class="text-[11px] text-slate-400">Dalam Proses</div>
-                            <div class="text-lg font-bold text-[#F26722]">186</div>
-                        </div>
-                        <div class="p-3 rounded-xl bg-emerald-50/50 border border-emerald-100">
-                            <div class="text-[11px] text-slate-400">Terkirim</div>
-                            <div class="text-lg font-bold text-emerald-700">1.062</div>
-                        </div>
-                    </div>
-
-                    <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Pengiriman terbaru</div>
-                    <div class="space-y-2 text-xs">
-                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 font-mono">
-                            <span class="text-slate-700 font-semibold">KC240520123456</span>
-                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">Diproses</span>
-                        </div>
-                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 font-mono">
-                            <span class="text-slate-700 font-semibold">KC240520118902</span>
-                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">Diproses</span>
-                        </div>
-                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 font-mono">
-                            <span class="text-slate-700 font-semibold">KC240519994201</span>
-                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">Terkirim</span>
-                        </div>
-                    </div>
-
-                    <div class="text-[10px] text-slate-400 text-center mt-4">
-                        Ilustrasi dashboard KirimCepat Business
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    {{-- Section KENAPA KIRIMCEPAT? --}}
-    <section id="bantuan" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center max-w-xl mx-auto mb-16 space-y-2">
-                <span class="text-xs font-extrabold text-[#F26722] uppercase tracking-wider">KENAPA KIRIMCEPAT?</span>
-                <h2 class="text-3xl font-extrabold text-[#131B1E] tracking-tight">
-                    Setiap paket, kami jaga sepenuh hati.
-                </h2>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="p-8 rounded-3xl bg-slate-50/70 border border-slate-100 text-center md:text-left">
-                    <div class="w-12 h-12 rounded-2xl bg-[#FFF4ED] text-[#F26722] flex items-center justify-center mb-6 mx-auto md:mx-0">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
-                    </div>
-                    <div class="text-lg font-bold text-slate-800 mb-2">Aman & terlindungi</div>
-                    <p class="text-xs text-slate-500 leading-relaxed">
-                        Setiap paket ditangani dengan standar keamanan terbaik dan jaminan perlindungan utuh.
+        {{-- (7) Banner CTA Penutup Berlatar Krem / Oranye Pucat (#FFF7ED) --}}
+        <section class="py-14 sm:py-16 bg-brand-50 border-y border-[#FFEDD5]">
+            <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div>
+                    <span class="text-[11px] font-bold text-[#F26722] uppercase tracking-wider block mb-1">Siap mengirim hari ini?</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#111827] tracking-tight mb-1.5">
+                        Paketmu, prioritas kami.
+                    </h2>
+                    <p class="text-xs sm:text-sm text-[#4B5563]">
+                        Mulai pengiriman pertamamu bersama KirimCepat.
                     </p>
                 </div>
-
-                <div class="p-8 rounded-3xl bg-slate-50/70 border border-slate-100 text-center md:text-left">
-                    <div class="w-12 h-12 rounded-2xl bg-[#FFF4ED] text-[#F26722] flex items-center justify-center mb-6 mx-auto md:mx-0">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                    </div>
-                    <div class="text-lg font-bold text-slate-800 mb-2">Pelacakan real-time</div>
-                    <p class="text-xs text-slate-500 leading-relaxed">
-                        Pantau perjalanan paket kapan saja dengan status lokasi yang jelas dan terverifikasi.
-                    </p>
-                </div>
-
-                <div class="p-8 rounded-3xl bg-slate-50/70 border border-slate-100 text-center md:text-left">
-                    <div class="w-12 h-12 rounded-2xl bg-[#FFF4ED] text-[#F26722] flex items-center justify-center mb-6 mx-auto md:mx-0">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-                    </div>
-                    <div class="text-lg font-bold text-slate-800 mb-2">Bantuan responsif</div>
-                    <p class="text-xs text-slate-500 leading-relaxed">
-                        Tim kami siap membantu saat kamu membutuhkannya melalui saluran dukungan langsung.
-                    </p>
-                </div>
+                <a href="{{ auth()->check() ? route('customer.shipments.create') : route('register') }}"
+                    class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#F26722] hover:bg-[#DC530F] text-white font-semibold text-sm shadow-xs transition shrink-0">
+                    <span>Kirim Paket Sekarang</span>
+                    <span class="text-xs">→</span>
+                </a>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    {{-- Banner Call To Action (Paketmu, prioritas kami.) --}}
-    <section class="py-16 bg-[#FFF4ED] border-t border-orange-100">
-        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-8">
-            <div>
-                <span class="text-xs font-bold text-[#F26722] uppercase tracking-wider">Siap mengirim hari ini?</span>
-                <h2 class="text-3xl font-extrabold text-[#131B1E] tracking-tight mt-1 mb-2">
-                    Paketmu, prioritas kami.
-                </h2>
-                <p class="text-sm text-slate-600">
-                    Mulai pengiriman pertamamu bersama KirimCepat sekarang.
-                </p>
-            </div>
-            <a href="{{ auth()->check() ? route('customer.shipments.create') : route('register') }}" 
-                class="px-8 py-4 rounded-2xl bg-[#F26722] hover:bg-[#DC530F] text-white font-bold text-sm shadow-md hover:shadow-lg transition shrink-0 inline-flex items-center gap-2">
-                <span>Kirim Paket Sekarang</span>
-                <span>→</span>
-            </a>
-        </div>
-    </section>
-
-    {{-- Footer Resmi KirimCepat --}}
-    <footer class="bg-white border-t border-slate-200/80 pt-16 pb-12">
+    {{-- (8) Footer Putih Bersih --}}
+    <footer class="bg-white border-t border-[#E5E7EB] pt-16 pb-12">
         <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
-            <div class="space-y-4">
+
+            {{-- Kolom Kiri: Logo Resmi KirimCepat & Deskripsi Singkat Sesuai Gambar --}}
+            <div class="space-y-3">
                 <x-logo href="{{ route('home') }}" size="md" />
-                <p class="text-xs text-slate-500 leading-relaxed">
+                <p class="text-xs text-[#6B7280] leading-relaxed max-w-xs">
                     Menghubungkan paketmu ke seluruh Jawa Timur, lebih cepat dan lebih mudah.
                 </p>
             </div>
 
+            {{-- Kolom Tautan: Perusahaan --}}
             <div>
-                <div class="text-xs font-bold text-slate-800 uppercase tracking-wider mb-4">Perusahaan</div>
-                <ul class="space-y-2.5 text-xs text-slate-500 font-medium">
-                    <li><a href="#cara-kerja" class="hover:text-[#F26722] transition">Tentang Kami</a></li>
-                    <li><a href="#bisnis" class="hover:text-[#F26722] transition">Untuk Bisnis</a></li>
-                    <li><a href="#cara-kerja" class="hover:text-[#F26722] transition">Cara Kerja</a></li>
+                <div class="text-xs font-bold text-[#111827] uppercase tracking-wider mb-3">Perusahaan</div>
+                <ul class="space-y-2.5 text-xs text-[#6B7280]">
+                    <li><a href="#cara-kerja" class="hover:text-[#F26722] transition-colors">Tentang Kami</a></li>
+                    <li><a href="#bisnis" class="hover:text-[#F26722] transition-colors">Untuk Bisnis</a></li>
+                    <li><a href="#cara-kerja" class="hover:text-[#F26722] transition-colors">Cara Kerja</a></li>
                 </ul>
             </div>
 
+            {{-- Kolom Tautan: Layanan --}}
             <div>
-                <div class="text-xs font-bold text-slate-800 uppercase tracking-wider mb-4">Layanan</div>
-                <ul class="space-y-2.5 text-xs text-slate-500 font-medium">
-                    <li><a href="#layanan" class="hover:text-[#F26722] transition">Same Day</a></li>
-                    <li><a href="#layanan" class="hover:text-[#F26722] transition">Next Day</a></li>
-                    <li><a href="#layanan" class="hover:text-[#F26722] transition">Kargo</a></li>
+                <div class="text-xs font-bold text-[#111827] uppercase tracking-wider mb-3">Layanan</div>
+                <ul class="space-y-2.5 text-xs text-[#6B7280]">
+                    <li><a href="#layanan" class="hover:text-[#F26722] transition-colors">Same Day</a></li>
+                    <li><a href="#layanan" class="hover:text-[#F26722] transition-colors">Next Day</a></li>
+                    <li><a href="#layanan" class="hover:text-[#F26722] transition-colors">Kargo</a></li>
                 </ul>
             </div>
 
+            {{-- Kolom Tautan: Bantuan --}}
             <div>
-                <div class="text-xs font-bold text-slate-800 uppercase tracking-wider mb-4">Bantuan</div>
-                <ul class="space-y-2.5 text-xs text-slate-500 font-medium">
-                    <li><a href="#beranda" class="hover:text-[#F26722] transition">Cek Ongkir</a></li>
-                    <li><a href="{{ route('tracking.index') }}" class="hover:text-[#F26722] transition">Lacak Paket</a></li>
-                    <li><a href="https://wa.me/628123456789" target="_blank" class="hover:text-[#F26722] transition">Hubungi Kami</a></li>
+                <div class="text-xs font-bold text-[#111827] uppercase tracking-wider mb-3">Bantuan</div>
+                <ul class="space-y-2.5 text-xs text-[#6B7280]">
+                    <li><a href="#beranda" class="hover:text-[#F26722] transition-colors">Cek Ongkir</a></li>
+                    <li><a href="{{ route('tracking.index') }}" class="hover:text-[#F26722] transition-colors">Lacak Paket</a></li>
+                    <li><a href="https://wa.me/628123456789" target="_blank" class="hover:text-[#F26722] transition-colors">Hubungi Kami</a></li>
                 </ul>
             </div>
+
         </div>
 
-        <div class="max-w-7xl mx-auto px-6 pt-8 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-            <div>© 2026 KirimCepat. Semua hak dilindungi.</div>
-            <div>Wilayah Operasional: Seluruh Kota & Kabupaten Jawa Timur</div>
+        {{-- Hak Cipta Bawah --}}
+        <div class="max-w-7xl mx-auto px-6 pt-8 border-t border-[#E5E7EB] text-xs text-[#9CA3AF]">
+            © 2026 KirimCepat. Semua hak dilindungi.
         </div>
     </footer>
 
-    {{-- Script Interaktif Widget --}}
+    {{-- Script Interaktif Cek Ongkir & Lacak Resi --}}
     <script>
         function switchWidgetTab(tab) {
             const btnOngkir = document.getElementById('tab-cek-ongkir');
@@ -527,16 +613,25 @@
             const contentLacak = document.getElementById('content-lacak-resi');
 
             if (tab === 'ongkir') {
-                btnOngkir.className = 'py-2 text-center text-xs font-bold rounded-xl transition bg-white text-[#131B1E] shadow-xs';
-                btnLacak.className = 'py-2 text-center text-xs font-semibold rounded-xl transition text-slate-500 hover:text-slate-800';
+                btnOngkir.className = 'py-2 text-center text-xs font-semibold rounded-lg transition-all duration-150 bg-white text-[#111827] shadow-xs cursor-pointer';
+                btnLacak.className = 'py-2 text-center text-xs font-medium rounded-lg transition-all duration-150 text-[#6B7280] hover:text-[#111827] cursor-pointer';
                 contentOngkir.classList.remove('hidden');
                 contentLacak.classList.add('hidden');
             } else {
-                btnLacak.className = 'py-2 text-center text-xs font-bold rounded-xl transition bg-white text-[#131B1E] shadow-xs';
-                btnOngkir.className = 'py-2 text-center text-xs font-semibold rounded-xl transition text-slate-500 hover:text-slate-800';
+                btnLacak.className = 'py-2 text-center text-xs font-semibold rounded-lg transition-all duration-150 bg-white text-[#111827] shadow-xs cursor-pointer';
+                btnOngkir.className = 'py-2 text-center text-xs font-medium rounded-lg transition-all duration-150 text-[#6B7280] hover:text-[#111827] cursor-pointer';
                 contentLacak.classList.remove('hidden');
                 contentOngkir.classList.add('hidden');
             }
+        }
+
+        function focusTrackResi() {
+            switchWidgetTab('lacak');
+            const card = document.getElementById('hero-widget-card');
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => {
+                document.getElementById('resi_input')?.focus();
+            }, 300);
         }
 
         async function handleCekOngkir(e) {
@@ -566,10 +661,13 @@
 
                 if (data.success && data.rates) {
                     listDiv.innerHTML = data.rates.map(rate => `
-                        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="flex items-center justify-between p-3 rounded-lg bg-[#F8F9FA] border border-[#E5E7EB]">
                             <div>
-                                <div class="font-bold text-slate-800 text-xs">${rate.name} ${rate.badge ? `<span class="ml-1 text-[9px] bg-orange-100 text-[#F26722] px-1.5 py-0.5 rounded font-extrabold">${rate.badge}</span>` : ''}</div>
-                                <div class="text-[11px] text-slate-400">Estimasi: ${rate.estimate_days}</div>
+                                <div class="font-bold text-[#111827] text-xs flex items-center gap-1.5">
+                                    <span>${rate.name}</span>
+                                    ${rate.badge ? `<span class="text-[9px] bg-[#FFF7ED] text-[#F26722] px-1.5 py-0.5 rounded font-bold border border-[#FFEDD5]">${rate.badge}</span>` : ''}
+                                </div>
+                                <div class="text-[11px] text-[#6B7280]">Estimasi: ${rate.estimate_days}</div>
                             </div>
                             <div class="text-right">
                                 <div class="font-extrabold text-[#F26722] text-sm">${rate.formatted_cost}</div>
@@ -584,7 +682,7 @@
                 alert('Gagal menghitung tarif. Silakan coba kembali.');
             } finally {
                 btn.disabled = false;
-                btn.innerHTML = '<span>Cek Tarif</span><span>→</span>';
+                btn.innerHTML = '<span>Cek Tarif</span><span class="text-xs">→</span>';
             }
         }
     </script>

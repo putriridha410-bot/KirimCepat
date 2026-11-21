@@ -14,14 +14,15 @@ class EnsureCustomer
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (!Auth::check()) {
+        if (! Auth::check()) {
             return redirect()->route('login')->with('warning', 'Silakan masuk untuk mengakses halaman pelanggan.');
         }
 
         // Jika admin masuk ke area pelanggan, kita izinkan atau arahkan sesuai kebutuhan
         // Tetapi jika role bukan 'user' atau 'admin', tolak
-        if (!Auth::user()->isUser() && !Auth::user()->isAdmin()) {
+        if (! Auth::user()->isUser() && ! Auth::user()->isAdmin()) {
             Auth::logout();
+
             return redirect()->route('login')->withErrors(['email' => 'Akses ditolak.']);
         }
 

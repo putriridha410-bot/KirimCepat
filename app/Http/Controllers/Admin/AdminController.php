@@ -170,7 +170,7 @@ class AdminController extends Controller
         $newStatus = $request->status;
 
         // 1. Cek apakah urutan transisi valid
-        if (!$shipment->canTransitionTo($newStatus)) {
+        if (! $shipment->canTransitionTo($newStatus)) {
             return back()->with('error', "Status tidak dapat diubah dari {$shipment->status} ke {$newStatus}. Transisi status harus berurutan: DIBUAT → DIJEMPUT → TRANSIT → DIANTAR → DITERIMA.");
         }
 
@@ -322,7 +322,7 @@ class AdminController extends Controller
         $startDate = $request->filled('start_date') ? Carbon::parse($request->start_date)->startOfDay() : Carbon::today()->subDays(30);
         $endDate = $request->filled('end_date') ? Carbon::parse($request->end_date)->endOfDay() : Carbon::today()->endOfDay();
 
-        $fileName = 'laporan-pengiriman-kirimcepat-' . Carbon::now()->format('YmdHis') . '.csv';
+        $fileName = 'laporan-pengiriman-kirimcepat-'.Carbon::now()->format('YmdHis').'.csv';
 
         $query = Shipment::with(['courier', 'user'])
             ->whereBetween('created_at', [$startDate, $endDate])
@@ -344,7 +344,7 @@ class AdminController extends Controller
             $handle = fopen('php://output', 'w');
 
             // UTF-8 BOM untuk Excel compatibility
-            fprintf($handle, chr(0xEF) . chr(0xBB) . chr(0xBF));
+            fprintf($handle, chr(0xEF).chr(0xBB).chr(0xBF));
 
             // Header Kolom
             fputcsv($handle, [

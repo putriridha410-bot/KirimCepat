@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 28" fill="none">
+    <!-- KC Icon -->
+    <g fill="#F26722">
+        <!-- K vertical stem with rounded caps -->
+        <rect x="0" y="3" width="6" height="22" rx="2" />
+        <!-- Connected arms of K and C monogram -->
+        <path d="M9.5 14L15.5 5.5H24.5C26 5.5 27 6.5 27 8C27 9 26 10 24.5 10H18.5L14 14L18.5 18H24.5C26 18 27 19 27 20.5C27 22 26 23 24.5 23H15.5L9.5 14Z" />
+    </g>
+    <!-- Brand Wordmark KirimCepat in exact #F26722 orange -->
+    <text x="35" y="21" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="20" font-weight="800" fill="#F26722" letter-spacing="-0.5">KirimCepat</text>
+</svg>

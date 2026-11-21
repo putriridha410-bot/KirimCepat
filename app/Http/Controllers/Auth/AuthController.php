@@ -49,7 +49,7 @@ class AuthController extends Controller
                 return redirect()->intended(route('admin.dashboard'));
             }
 
-            return redirect()->intended(route('customer.dashboard'))->with('success', 'Selamat datang kembali, ' . Auth::user()->name . '!');
+            return redirect()->intended(route('customer.dashboard'))->with('success', 'Selamat datang kembali, '.Auth::user()->name.'!');
         }
 
         return back()->withErrors([
@@ -115,6 +115,7 @@ class AuthController extends Controller
             if (Auth::user()->isAdmin()) {
                 return redirect()->route('admin.dashboard');
             }
+
             return redirect()->route('customer.dashboard')->with('warning', 'Anda sudah masuk sebagai pelanggan.');
         }
 
@@ -138,7 +139,7 @@ class AuthController extends Controller
         // Cek apakah pengguna ada dan perannya adalah admin
         $user = User::where('email', $credentials['email'])->first();
 
-        if (!$user || !$user->isAdmin()) {
+        if (! $user || ! $user->isAdmin()) {
             return back()->withErrors([
                 'email' => 'Akses ditolak. Email tidak terdaftar sebagai administrator.',
             ])->onlyInput('email');
@@ -149,7 +150,7 @@ class AuthController extends Controller
         if (Auth::attempt($credentials, $remember)) {
             $request->session()->regenerate();
 
-            return redirect()->intended(route('admin.dashboard'))->with('success', 'Selamat datang di Pusat Kendali Admin, ' . Auth::user()->name . '.');
+            return redirect()->intended(route('admin.dashboard'))->with('success', 'Selamat datang di Pusat Kendali Admin, '.Auth::user()->name.'.');
         }
 
         return back()->withErrors([

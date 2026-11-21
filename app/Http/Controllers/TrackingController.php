@@ -17,7 +17,7 @@ class TrackingController extends Controller
         $shipment = null;
         $searched = false;
 
-        if (!empty($trackingNumber)) {
+        if (! empty($trackingNumber)) {
             $searched = true;
             $shipment = Shipment::with(['user', 'courier', 'logs.updater'])
                 ->where('tracking_number', $trackingNumber)

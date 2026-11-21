@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\Shipment;
 use App\Models\ShipmentLog;
 use App\Services\ShippingService;
-use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -44,7 +43,7 @@ class CustomerController extends Controller
             'Surabaya', 'Malang', 'Sidoarjo', 'Gresik', 'Mojokerto',
             'Pasuruan', 'Probolinggo', 'Kediri', 'Blitar', 'Madiun',
             'Jember', 'Banyuwangi', 'Batu', 'Tuban', 'Lamongan',
-            'Bojonegoro', 'Jombang', 'Tulungagung', 'Lumajang'
+            'Bojonegoro', 'Jombang', 'Tulungagung', 'Lumajang',
         ];
         $cities = config('kirimcepat.cities', $defaultCities) ?: $defaultCities;
         $services = config('kirimcepat.services', []);
@@ -85,7 +84,7 @@ class CustomerController extends Controller
         if ($keyword = $request->input('search')) {
             $query->where(function ($q) use ($keyword) {
                 $q->where('tracking_number', 'LIKE', "%{$keyword}%")
-                  ->orWhere('recipient_name', 'LIKE', "%{$keyword}%");
+                    ->orWhere('recipient_name', 'LIKE', "%{$keyword}%");
             });
         }
 
@@ -119,7 +118,7 @@ class CustomerController extends Controller
             'Surabaya', 'Malang', 'Sidoarjo', 'Gresik', 'Mojokerto',
             'Pasuruan', 'Probolinggo', 'Kediri', 'Blitar', 'Madiun',
             'Jember', 'Banyuwangi', 'Batu', 'Tuban', 'Lamongan',
-            'Bojonegoro', 'Jombang', 'Tulungagung', 'Lumajang'
+            'Bojonegoro', 'Jombang', 'Tulungagung', 'Lumajang',
         ];
         $cities = config('kirimcepat.cities', $defaultCities) ?: $defaultCities;
 
@@ -144,7 +143,7 @@ class CustomerController extends Controller
             'Surabaya', 'Malang', 'Sidoarjo', 'Gresik', 'Mojokerto',
             'Pasuruan', 'Probolinggo', 'Kediri', 'Blitar', 'Madiun',
             'Jember', 'Banyuwangi', 'Batu', 'Tuban', 'Lamongan',
-            'Bojonegoro', 'Jombang', 'Tulungagung', 'Lumajang'
+            'Bojonegoro', 'Jombang', 'Tulungagung', 'Lumajang',
         ];
         $cities = config('kirimcepat.cities', $defaultCities) ?: $defaultCities;
         $services = config('kirimcepat.services', []);
