@@ -15,7 +15,6 @@ pipeline {
 
         stage('Test') {
             steps {
-                // Jalankan test di dalam container (sesuaikan target/perintah test Laravel/stack KirimCepat)
                 bat 'docker build --target test -t %IMAGE_NAME%:test-%BUILD_NUMBER% .'
                 bat 'docker run --rm %IMAGE_NAME%:test-%BUILD_NUMBER%'
             }
@@ -46,8 +45,22 @@ pipeline {
                 branch 'main'
             }
             steps {
-                // Jika file .env disimpan di Jenkins Credentials sebagai Secret file, gunakan withCredentials([file(credentialsId: '...', variable: 'ENV_FILE')])
-                bat 'docker compose pull app && docker compose up -d'
+                bat '''
+                    if not exist .env (
+                        (
+                            echo APP_ENV=production
+                            echo APP_DEBUG=false
+                            echo DB_CONNECTION=pgsql
+                            echo DB_HOST=database
+                            echo DB_PORT=5432
+                            echo DB_DATABASE=kirimcepat_db
+                            echo DB_USERNAME=kirimcepat_user
+                            echo DB_PASSWORD=
+                        ) > .env
+                    )
+                    docker compose down -v
+                    docker compose pull app && docker compose up -d
+                '''
             }
         }
 
