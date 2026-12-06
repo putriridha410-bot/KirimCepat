@@ -15,7 +15,7 @@ services:
       DB_PORT: 5432
       DB_DATABASE: ${DB_DATABASE:-kirimcepat_db}
       DB_USERNAME: ${DB_USERNAME:-kirimcepat_user}
-      DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD belum diatur di file .env}
+      DB_PASSWORD: ${DB_PASSWORD:-}
     depends_on:
       database:
         condition: service_healthy
@@ -30,7 +30,8 @@ services:
     environment:
       POSTGRES_DB: ${DB_DATABASE:-kirimcepat_db}
       POSTGRES_USER: ${DB_USERNAME:-kirimcepat_user}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD belum diatur di file .env}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-}
+      POSTGRES_HOST_AUTH_METHOD: trust
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
