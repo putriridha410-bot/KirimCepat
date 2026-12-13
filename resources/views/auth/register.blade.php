@@ -88,11 +88,11 @@
         {{-- Sisi Kanan: Form Registrasi Pelanggan --}}
         <div class="lg:w-1/2 p-8 lg:p-14 flex flex-col justify-between bg-white overflow-y-auto">
             {{-- Top Link Navigasi --}}
-            <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-6">
-                <a href="{{ route('home') }}" class="hover:text-[#F26722] transition inline-flex items-center gap-1.5">
+            <div class="flex items-center justify-between gap-3 text-xs font-bold mb-6">
+                <a href="{{ route('home') }}" class="px-3.5 py-2 rounded-xl bg-[#FFF4ED] text-[#F26722] border border-orange-200 hover:bg-[#F26722] hover:text-white hover:border-[#F26722] transition inline-flex items-center gap-1.5 shadow-2xs">
                     ← Kembali ke beranda
                 </a>
-                <span class="text-slate-400">
+                <span class="text-slate-400 font-semibold">
                     Khusus akun pelanggan
                 </span>
             </div>

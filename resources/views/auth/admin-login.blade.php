@@ -69,11 +69,11 @@
         {{-- Sisi Kanan: Form Login Administrator --}}
         <div class="lg:w-1/2 p-8 lg:p-14 flex flex-col justify-between bg-white">
             {{-- Top Link Navigasi --}}
-            <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-8">
-                <a href="{{ route('home') }}" class="hover:text-[#F26722] transition inline-flex items-center gap-1.5">
+            <div class="flex items-center justify-between gap-3 text-xs font-bold mb-8">
+                <a href="{{ route('home') }}" class="px-3.5 py-2 rounded-xl bg-[#FFF4ED] text-[#F26722] border border-orange-200 hover:bg-[#F26722] hover:text-white hover:border-[#F26722] transition inline-flex items-center gap-1.5 shadow-2xs">
                     ← Kembali ke beranda
                 </a>
-                <a href="{{ route('login') }}" class="text-slate-600 hover:text-[#F26722] transition inline-flex items-center gap-1">
+                <a href="{{ route('login') }}" class="px-3.5 py-2 rounded-xl bg-slate-100 text-[#131B1E] border border-slate-200 hover:bg-[#F26722] hover:text-white hover:border-[#F26722] transition inline-flex items-center gap-1.5 shadow-2xs">
                     Masuk sebagai pelanggan →
                 </a>
             </div>
